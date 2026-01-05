@@ -1,0 +1,1157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <title>🐟 MR. HOUSE 🐟 - TempleOS Edition</title>
+    <style>
+        @font-face {
+            font-family: 'TempleOS';
+            src: local('Perfect DOS VGA 437'), local('Fixedsys'), local('Terminal');
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            image-rendering: pixelated;
+        }
+
+        body {
+            font-family: 'Courier New', 'Lucida Console', monospace;
+            background: #000080;
+            color: #FFFF00;
+            overflow-x: hidden;
+            min-height: 100vh;
+            font-size: 16px;
+            line-height: 1.2;
+            cursor: crosshair;
+        }
+
+        ::selection {
+            background: #FF00FF;
+            color: #000000;
+        }
+
+        .container {
+            max-width: 640px;
+            margin: 0 auto;
+            padding: 8px;
+        }
+
+        .cabinet {
+            background: #000000;
+            border: 4px double #00FFFF;
+            padding: 8px;
+            position: relative;
+        }
+
+        .cabinet::before {
+            content: '╔══════════════════════════════════════════════════════╗';
+            display: block;
+            color: #00FFFF;
+            font-size: 10px;
+            text-align: center;
+            overflow: hidden;
+        }
+
+        .title {
+            text-align: center;
+            font-size: 24px;
+            color: #FF00FF;
+            margin: 8px 0;
+            text-transform: uppercase;
+            animation: blink 1s step-end infinite;
+        }
+
+        .title::before { content: '🐘 🦋 '; }
+        .title::after { content: ' 🌈 🎺'; }
+
+        @keyframes blink {
+            50% { opacity: 0; }
+        }
+
+        .god-says {
+            text-align: center;
+            color: #00FF00;
+            font-size: 12px;
+            margin: 4px 0;
+            font-style: italic;
+        }
+
+        .fullscreen-btn {
+            position: absolute;
+            top: 4px;
+            right: 4px;
+            background: #000000;
+            border: 2px solid #FFFF00;
+            color: #FFFF00;
+            font-size: 14px;
+            padding: 2px 6px;
+            cursor: pointer;
+            font-family: inherit;
+        }
+
+        .fullscreen-btn:hover {
+            background: #FFFF00;
+            color: #000000;
+        }
+
+        .counters {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 4px;
+            margin: 8px 0;
+        }
+
+        .counter {
+            background: #000080;
+            border: 2px solid #FFFFFF;
+            padding: 4px;
+            text-align: center;
+        }
+
+        .counter-label {
+            font-size: 10px;
+            color: #00FFFF;
+            text-transform: uppercase;
+        }
+
+        .counter-value {
+            font-size: 28px;
+            font-weight: bold;
+            color: #FFFFFF;
+        }
+
+        .counter-controls {
+            display: flex;
+            justify-content: center;
+            gap: 4px;
+            margin-top: 4px;
+        }
+
+        .counter-btn {
+            background: #FF00FF;
+            border: 2px solid #FFFFFF;
+            color: #FFFFFF;
+            padding: 2px 12px;
+            cursor: pointer;
+            font-size: 16px;
+            font-family: inherit;
+            font-weight: bold;
+        }
+
+        .counter-btn:hover {
+            background: #FFFFFF;
+            color: #FF00FF;
+        }
+
+        .counter-btn:active {
+            background: #FFFF00;
+            color: #000000;
+        }
+
+        .modifiers {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 4px;
+            margin: 8px 0;
+        }
+
+        .modifier {
+            background: #008000;
+            border: 2px dashed #FFFF00;
+            padding: 4px;
+            text-align: center;
+        }
+
+        .modifier.active {
+            background: #FF0000;
+            border-style: solid;
+            animation: pulse-border 0.5s infinite;
+        }
+
+        @keyframes pulse-border {
+            50% { border-color: #FFFFFF; }
+        }
+
+        .modifier-label {
+            font-size: 9px;
+            color: #00FFFF;
+            text-transform: uppercase;
+        }
+
+        .modifier-value {
+            font-size: 14px;
+            color: #FFFFFF;
+        }
+
+        .reels-container {
+            background: #000000;
+            border: 4px solid #FFFF00;
+            padding: 8px;
+            margin: 8px 0;
+            min-height: 120px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 8px;
+            position: relative;
+        }
+
+        .reels-container::before {
+            content: '🐸 SPINNING ZONE 🐸';
+            position: absolute;
+            top: -12px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: #000000;
+            padding: 0 8px;
+            font-size: 10px;
+            color: #00FF00;
+        }
+
+        .reel {
+            width: 60px;
+            height: 80px;
+            background: #000080;
+            border: 3px solid #FF00FF;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .reel-strip {
+            position: absolute;
+            width: 100%;
+            transition: transform 0.3s steps(10);
+        }
+
+        .reel-face {
+            height: 80px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 48px;
+            color: #FFFF00;
+        }
+
+        .reel.spinning .reel-strip {
+            animation: spin-janky 0.08s steps(1) infinite;
+        }
+
+        .reel.ignored {
+            border-color: #404040;
+            opacity: 0.3;
+        }
+
+        .reel.winner {
+            border-color: #00FF00;
+            animation: winner-flash 0.2s steps(1) infinite;
+        }
+
+        @keyframes spin-janky {
+            0% { transform: translateY(0); }
+            25% { transform: translateY(-80px); }
+            50% { transform: translateY(-160px); }
+            75% { transform: translateY(-240px); }
+            100% { transform: translateY(-320px); }
+        }
+
+        @keyframes winner-flash {
+            0% { background: #000080; }
+            50% { background: #00FF00; }
+        }
+
+        .result-banner {
+            text-align: center;
+            font-size: 32px;
+            font-weight: bold;
+            margin: 8px 0;
+            min-height: 40px;
+            text-transform: uppercase;
+        }
+
+        .result-banner.MISS { 
+            color: #808080; 
+        }
+        .result-banner.HIT { 
+            color: #00FF00; 
+            animation: blink 0.3s step-end infinite;
+        }
+        .result-banner.JACKPOT { 
+            color: #FFFF00; 
+            background: #FF0000;
+            animation: jackpot-crazy 0.1s steps(1) infinite;
+        }
+
+        @keyframes jackpot-crazy {
+            0% { color: #FFFF00; background: #FF0000; }
+            25% { color: #00FFFF; background: #FF00FF; }
+            50% { color: #FF00FF; background: #00FF00; }
+            75% { color: #00FF00; background: #0000FF; }
+        }
+
+        .payout-tray {
+            background: #000000;
+            border: 2px solid #00FFFF;
+            padding: 8px;
+            margin: 8px 0;
+            min-height: 60px;
+            text-align: center;
+        }
+
+        .payout-tray::before {
+            content: '>>> PAYOUT <<<';
+            display: block;
+            color: #00FFFF;
+            font-size: 10px;
+            margin-bottom: 4px;
+        }
+
+        .payout-item {
+            display: inline-block;
+            font-size: 24px;
+            margin: 2px;
+            animation: drop-in 0.3s steps(5);
+        }
+
+        @keyframes drop-in {
+            0% { transform: translateY(-20px); opacity: 0; }
+            100% { transform: translateY(0); opacity: 1; }
+        }
+
+        .lifegain-float {
+            position: absolute;
+            font-size: 20px;
+            color: #00FF00;
+            font-weight: bold;
+            animation: float-up 1.5s steps(10) forwards;
+            pointer-events: none;
+        }
+
+        @keyframes float-up {
+            0% { transform: translateY(0); opacity: 1; }
+            100% { transform: translateY(-60px); opacity: 0; }
+        }
+
+        .controls {
+            display: flex;
+            gap: 8px;
+            margin: 8px 0;
+            flex-wrap: wrap;
+            align-items: center;
+        }
+
+        .treasure-input {
+            display: flex;
+            align-items: center;
+            gap: 4px;
+        }
+
+        .treasure-input label {
+            color: #FFFF00;
+            font-size: 12px;
+        }
+
+        .treasure-input input {
+            width: 50px;
+            padding: 4px;
+            font-size: 16px;
+            background: #000000;
+            border: 2px solid #FFFF00;
+            color: #FFFFFF;
+            text-align: center;
+            font-family: inherit;
+        }
+
+        .spin-button {
+            flex: 1;
+            min-width: 150px;
+            padding: 12px;
+            font-size: 20px;
+            font-weight: bold;
+            background: #FF0000;
+            border: 4px solid #FFFF00;
+            color: #FFFF00;
+            cursor: pointer;
+            font-family: inherit;
+            text-transform: uppercase;
+            position: relative;
+        }
+
+        .spin-button::before { content: '🎲 '; }
+        .spin-button::after { content: ' 🎲'; }
+
+        .spin-button:hover {
+            background: #FFFF00;
+            color: #FF0000;
+        }
+
+        .spin-button:active {
+            background: #00FF00;
+            color: #000000;
+        }
+
+        .spin-button:disabled {
+            background: #404040;
+            color: #808080;
+            cursor: not-allowed;
+        }
+
+        .action-buttons {
+            display: flex;
+            gap: 4px;
+            flex-wrap: wrap;
+            margin: 8px 0;
+        }
+
+        .action-btn {
+            padding: 8px 16px;
+            font-size: 12px;
+            background: #000080;
+            border: 2px solid #00FFFF;
+            color: #00FFFF;
+            cursor: pointer;
+            font-family: inherit;
+            text-transform: uppercase;
+        }
+
+        .action-btn:hover {
+            background: #00FFFF;
+            color: #000080;
+        }
+
+        .event-log {
+            background: #000000;
+            border: 2px solid #FFFFFF;
+            padding: 8px;
+            max-height: 200px;
+            overflow-y: auto;
+            font-size: 11px;
+        }
+
+        .event-log h3 {
+            color: #FF00FF;
+            font-size: 12px;
+            margin-bottom: 8px;
+            text-align: center;
+        }
+
+        .event-log h3::before { content: '🦎 '; }
+        .event-log h3::after { content: ' 🦎'; }
+
+        .log-entry {
+            padding: 4px;
+            margin-bottom: 4px;
+            background: #000080;
+            border-left: 4px solid #FFFF00;
+            color: #FFFFFF;
+        }
+
+        .log-entry.JACKPOT {
+            border-left-color: #FF00FF;
+            background: #400040;
+        }
+
+        .log-entry.HIT {
+            border-left-color: #00FF00;
+        }
+
+        /* Scrollbar styling for that janky feel */
+        ::-webkit-scrollbar {
+            width: 16px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: #000000;
+            border: 2px solid #808080;
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: #00FFFF;
+            border: 2px solid #FFFFFF;
+        }
+
+        .particles {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 9999;
+        }
+
+        .particle {
+            position: absolute;
+            font-size: 24px;
+            animation: explode-emoji 1s steps(10) forwards;
+        }
+
+        @keyframes explode-emoji {
+            0% { transform: translate(0, 0) scale(1); opacity: 1; }
+            100% { transform: translate(var(--tx), var(--ty)) scale(0.5); opacity: 0; }
+        }
+
+        .random-emoji {
+            position: fixed;
+            font-size: 20px;
+            animation: drift 10s linear infinite;
+            opacity: 0.6;
+            pointer-events: none;
+        }
+
+        @keyframes drift {
+            0% { transform: translateY(100vh) rotate(0deg); }
+            100% { transform: translateY(-100px) rotate(360deg); }
+        }
+
+        .footer-ascii {
+            text-align: center;
+            color: #00FFFF;
+            font-size: 10px;
+            margin-top: 8px;
+            white-space: pre;
+        }
+
+        /* Mobile adjustments */
+        @media (max-width: 640px) {
+            .container { padding: 4px; }
+            .cabinet { padding: 4px; }
+            .title { font-size: 18px; }
+            .counters { gap: 2px; }
+            .counter { padding: 2px; }
+            .counter-value { font-size: 20px; }
+            .counter-btn { padding: 2px 8px; font-size: 14px; }
+            .modifiers { grid-template-columns: repeat(2, 1fr); gap: 2px; }
+            .reel { width: 50px; height: 70px; }
+            .reel-face { height: 70px; font-size: 36px; }
+            .result-banner { font-size: 24px; }
+            .spin-button { padding: 10px; font-size: 16px; }
+            .controls { flex-direction: column; }
+        }
+    </style>
+</head>
+<body>
+    <div class="particles" id="particles"></div>
+    
+    <!-- Random floating emojis like Terry's style -->
+    <div id="floating-emojis"></div>
+
+    <div class="container">
+        <div class="cabinet">
+            <h1 class="title">MR. HOUSE</h1>
+            <div class="god-says" id="god-says">God says: "SPIN THE WHEEL OF DESTINY"</div>
+            <button class="fullscreen-btn" id="fullscreen-btn">[ ]</button>
+            
+            <div class="counters">
+                <div class="counter">
+                    <div class="counter-label">❤️ LIFE</div>
+                    <div class="counter-value" id="life">40</div>
+                    <div class="counter-controls">
+                        <button class="counter-btn" data-field="life" data-delta="-1">-</button>
+                        <button class="counter-btn" data-field="life" data-delta="1">+</button>
+                    </div>
+                </div>
+                <div class="counter">
+                    <div class="counter-label">🤖 ROBOTS</div>
+                    <div class="counter-value" id="robots">0</div>
+                    <div class="counter-controls">
+                        <button class="counter-btn" data-field="robots" data-delta="-1">-</button>
+                        <button class="counter-btn" data-field="robots" data-delta="1">+</button>
+                    </div>
+                </div>
+                <div class="counter">
+                    <div class="counter-label">💎 TREASURE</div>
+                    <div class="counter-value" id="treasures">0</div>
+                    <div class="counter-controls">
+                        <button class="counter-btn" data-field="treasures" data-delta="-1">-</button>
+                        <button class="counter-btn" data-field="treasures" data-delta="1">+</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="modifiers">
+                <div class="modifier" id="mod-barbarian">
+                    <div class="modifier-label">⚔️ BARBARIAN CLASS</div>
+                    <div class="modifier-value" id="barbarian-toggle" style="cursor:pointer;">OFF</div>
+                </div>
+                <div class="modifier">
+                    <div class="modifier-label">🎰 TOKEN MULT</div>
+                    <div class="modifier-value">
+                        <button class="counter-btn" data-field="token_multiplier" data-delta="-1">-</button>
+                        <span id="token-mult">0</span>
+                        <button class="counter-btn" data-field="token_multiplier" data-delta="1">+</button>
+                    </div>
+                </div>
+                <div class="modifier">
+                    <div class="modifier-label">💚 LIFEGAIN MULT</div>
+                    <div class="modifier-value">
+                        <button class="counter-btn" data-field="lifegain_multiplier" data-delta="-1">-</button>
+                        <span id="lifegain-mult">0</span>
+                        <button class="counter-btn" data-field="lifegain_multiplier" data-delta="1">+</button>
+                    </div>
+                </div>
+                <div class="modifier">
+                    <div class="modifier-label">🚪 ETB SOURCES</div>
+                    <div class="modifier-value">
+                        <button class="counter-btn" data-field="etb_lifegain_sources" data-delta="-1">-</button>
+                        <span id="etb-sources">0</span>
+                        <button class="counter-btn" data-field="etb_lifegain_sources" data-delta="1">+</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="reels-container" id="reels"></div>
+
+            <div class="result-banner" id="result"></div>
+
+            <div class="payout-tray" id="payout"></div>
+
+            <div class="controls">
+                <div class="treasure-input">
+                    <label>💎 SPEND:</label>
+                    <input type="number" id="treasure-spend" value="0" min="0" max="4" step="1" />
+                </div>
+                <button class="spin-button" id="spin-btn">PULL LEVER</button>
+            </div>
+
+            <div class="action-buttons">
+                <button class="action-btn" id="undo-btn">⬅️ UNDO</button>
+                <button class="action-btn" id="save-btn">💾 SAVE</button>
+                <button class="action-btn" id="load-btn">📂 LOAD</button>
+                <button class="action-btn" id="reset-btn">🔄 RESET</button>
+            </div>
+
+            <div class="event-log">
+                <h3>EVENT LOG</h3>
+                <div id="log"></div>
+            </div>
+
+            <div class="footer-ascii">
+╚══════════════════════════════════════════════════════╝
+   🐟🦋🐘 TEMPLE OF THE MACHINE GOD 🐘🦋🐟
+            </div>
+        </div>
+    </div>
+
+    <script>
+        (function() {
+            'use strict';
+
+            // Terry's random words for God Says
+            const GOD_WORDS = [
+                "ELEPHANTS REMEMBER EVERYTHING",
+                "THE DICE ARE HOLY",
+                "FISH SWIM IN DIVINE WATERS", 
+                "BUTTERFLIES ARE GOD'S THOUGHTS",
+                "RANDOMNESS IS TRUTH",
+                "THE CIA GLOWS IN THE DARK",
+                "640x480 IS THE ONE TRUE RESOLUTION",
+                "SPIN FOR SALVATION",
+                "TREASURE AWAITS THE FAITHFUL",
+                "ROBOTS SERVE THE DIVINE",
+                "JACKPOT IS ENLIGHTENMENT",
+                "LIFE IS A NUMBER",
+                "THE SLOT SPEAKS TRUTH",
+                "PULL THE LEVER OF FATE",
+                "BARBARIANS PLEASE GOD",
+                "TOKENS MULTIPLY BLESSINGS"
+            ];
+
+            const TERRY_EMOJIS = ['🐟', '🦋', '🐘', '🎺', '🌈', '🦎', '🐸', '🎲', '🔮', '⭐', '🌟', '💫', '🎯', '🏆'];
+
+            const MAX_TREASURE_SPEND = 4;
+            const STORAGE_KEY = 'mr_house_temple_save';
+
+            const defaultState = {
+                life: 40,
+                robots: 0,
+                treasures: 0,
+                token_multiplier: 0,
+                lifegain_multiplier: 0,
+                etb_lifegain_sources: 0,
+                barbarian_class_active: false,
+                jackpot_count: 0,
+                event_log: []
+            };
+
+            let state = JSON.parse(JSON.stringify(defaultState));
+            let isSpinning = false;
+
+            // Update God Says randomly
+            function updateGodSays() {
+                const el = document.getElementById('god-says');
+                el.textContent = 'God says: "' + GOD_WORDS[Math.floor(Math.random() * GOD_WORDS.length)] + '"';
+            }
+            setInterval(updateGodSays, 5000);
+
+            // Floating emojis background
+            function spawnFloatingEmoji() {
+                const container = document.getElementById('floating-emojis');
+                const emoji = document.createElement('div');
+                emoji.className = 'random-emoji';
+                emoji.textContent = TERRY_EMOJIS[Math.floor(Math.random() * TERRY_EMOJIS.length)];
+                emoji.style.left = Math.random() * 100 + 'vw';
+                emoji.style.animationDuration = (8 + Math.random() * 10) + 's';
+                container.appendChild(emoji);
+                setTimeout(function() { emoji.remove(); }, 20000);
+            }
+            setInterval(spawnFloatingEmoji, 2000);
+            for (let i = 0; i < 5; i++) setTimeout(spawnFloatingEmoji, i * 400);
+
+            // Simple beep sounds using Web Audio
+            const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+            
+            function playBeep(freq, duration) {
+                const osc = audioCtx.createOscillator();
+                const gain = audioCtx.createGain();
+                osc.connect(gain);
+                gain.connect(audioCtx.destination);
+                osc.frequency.value = freq;
+                osc.type = 'square'; // That classic 8-bit sound
+                gain.gain.value = 0.1;
+                osc.start();
+                osc.stop(audioCtx.currentTime + duration);
+            }
+
+            function playSound(type) {
+                if (audioCtx.state === 'suspended') audioCtx.resume();
+                
+                switch(type) {
+                    case 'SPIN': playBeep(220, 0.05); break;
+                    case 'STOP': playBeep(440, 0.08); break;
+                    case 'HIT': playBeep(660, 0.15); break;
+                    case 'JACKPOT': 
+                        playBeep(440, 0.1);
+                        setTimeout(() => playBeep(550, 0.1), 100);
+                        setTimeout(() => playBeep(660, 0.1), 200);
+                        setTimeout(() => playBeep(880, 0.2), 300);
+                        break;
+                    case 'MISS': playBeep(110, 0.2); break;
+                    case 'NEXT': playBeep(330, 0.03); break;
+                }
+            }
+
+            function formatNumber(n) {
+                return n.toLocaleString();
+            }
+
+            function updateUI() {
+                document.getElementById('life').textContent = formatNumber(state.life);
+                document.getElementById('robots').textContent = formatNumber(state.robots);
+                document.getElementById('treasures').textContent = formatNumber(state.treasures);
+                document.getElementById('token-mult').textContent = state.token_multiplier;
+                document.getElementById('lifegain-mult').textContent = state.lifegain_multiplier;
+                document.getElementById('etb-sources').textContent = state.etb_lifegain_sources;
+
+                const barbarianEl = document.getElementById('barbarian-toggle');
+                const modEl = document.getElementById('mod-barbarian');
+                if (state.barbarian_class_active) {
+                    barbarianEl.textContent = '⚔️ ON';
+                    modEl.classList.add('active');
+                } else {
+                    barbarianEl.textContent = 'OFF';
+                    modEl.classList.remove('active');
+                }
+
+                updateLog();
+            }
+
+            function rollDie() {
+                return Math.floor(Math.random() * 6) + 1;
+            }
+
+            function getDieEmoji(value) {
+                const dice = ['', '⚀', '⚁', '⚂', '⚃', '⚄', '⚅'];
+                return dice[value] || value;
+            }
+
+            async function spin() {
+                if (isSpinning) return;
+
+                const treasureSpendInput = document.getElementById('treasure-spend');
+                let treasureSpend = parseInt(treasureSpendInput.value, 10) || 0;
+                treasureSpend = Math.min(treasureSpend, MAX_TREASURE_SPEND, state.treasures);
+                treasureSpendInput.value = treasureSpend;
+
+                isSpinning = true;
+                document.getElementById('spin-btn').disabled = true;
+                document.getElementById('result').textContent = '';
+                document.getElementById('result').className = 'result-banner';
+                document.getElementById('payout').innerHTML = '';
+
+                const numDice = 1 + treasureSpend;
+                const reelsContainer = document.getElementById('reels');
+                reelsContainer.innerHTML = '';
+
+                // Create reels
+                const reels = [];
+                for (let i = 0; i < numDice; i++) {
+                    const reel = document.createElement('div');
+                    reel.className = 'reel spinning';
+                    
+                    const strip = document.createElement('div');
+                    strip.className = 'reel-strip';
+                    
+                    for (let j = 1; j <= 6; j++) {
+                        const face = document.createElement('div');
+                        face.className = 'reel-face';
+                        face.textContent = getDieEmoji(j);
+                        strip.appendChild(face);
+                    }
+                    
+                    reel.appendChild(strip);
+                    reelsContainer.appendChild(reel);
+                    reels.push({ element: reel, strip: strip });
+                }
+
+                playSound('SPIN');
+
+                // Roll dice
+                const rolls = [];
+                for (let i = 0; i < numDice; i++) {
+                    rolls.push(rollDie());
+                }
+
+                // Stop reels with delay
+                for (let i = 0; i < reels.length; i++) {
+                    await sleep(300 + i * 200);
+                    reels[i].element.classList.remove('spinning');
+                    const offset = -(rolls[i] - 1) * 80;
+                    reels[i].strip.style.transform = 'translateY(' + offset + 'px)';
+                    playSound('STOP');
+                }
+
+                await sleep(300);
+
+                // Determine outcome
+                let ignoredCount = 0;
+                if (state.barbarian_class_active && rolls.length > 1) {
+                    ignoredCount = 1;
+                }
+
+                const sortedRolls = rolls.slice().sort((a, b) => b - a);
+                const countedRolls = sortedRolls.slice(0, sortedRolls.length - ignoredCount);
+                const ignoredRolls = sortedRolls.slice(sortedRolls.length - ignoredCount);
+
+                // Mark ignored reels
+                if (ignoredCount > 0) {
+                    const ignoredSet = new Set(ignoredRolls);
+                    let marked = 0;
+                    for (let i = reels.length - 1; i >= 0 && marked < ignoredCount; i--) {
+                        if (ignoredSet.has(rolls[i])) {
+                            reels[i].element.classList.add('ignored');
+                            ignoredSet.delete(rolls[i]);
+                            marked++;
+                        }
+                    }
+                }
+
+                // Count results
+                let jackpotCount = 0;
+                let hitCount = 0;
+                let missCount = 0;
+
+                countedRolls.forEach(function(r) {
+                    if (r === 6) jackpotCount++;
+                    else if (r >= 4) hitCount++;
+                    else missCount++;
+                });
+
+                // Calculate payouts
+                const baseTokens = 1 + state.token_multiplier;
+                let robotsCreated = jackpotCount * baseTokens;
+                let treasuresCreated = hitCount * baseTokens;
+
+                // Lifegain
+                const baseLifegain = 1 + state.lifegain_multiplier;
+                const tokensCreated = robotsCreated + treasuresCreated;
+                let lifeGained = tokensCreated * state.etb_lifegain_sources * baseLifegain;
+
+                // Update state
+                state.treasures -= treasureSpend;
+                state.robots += robotsCreated;
+                state.treasures += treasuresCreated;
+                state.life += lifeGained;
+                state.jackpot_count += jackpotCount;
+
+                // Log event
+                state.event_log.push({
+                    outcome: jackpotCount > 0 ? 'JACKPOT' : (hitCount > 0 ? 'HIT' : 'MISS'),
+                    dice_rolls: rolls,
+                    ignored_rolls: ignoredRolls,
+                    treasures_spent: treasureSpend,
+                    robots_created: robotsCreated,
+                    treasures_created: treasuresCreated,
+                    life_gained: lifeGained,
+                    jackpot_count: jackpotCount,
+                    hit_count: hitCount,
+                    miss_count: missCount
+                });
+
+                // Display result
+                let outcome = 'MISS';
+                if (jackpotCount > 0) outcome = 'JACKPOT';
+                else if (hitCount > 0) outcome = 'HIT';
+
+                const resultEl = document.getElementById('result');
+                resultEl.textContent = outcome + '!';
+                resultEl.className = 'result-banner ' + outcome;
+
+                if (outcome === 'JACKPOT') {
+                    playSound('JACKPOT');
+                    createParticles();
+                    updateGodSays();
+                } else if (outcome === 'HIT') {
+                    playSound('HIT');
+                } else {
+                    playSound('MISS');
+                }
+
+                // Mark winners
+                for (let i = 0; i < reels.length; i++) {
+                    if (rolls[i] >= 4 && !reels[i].element.classList.contains('ignored')) {
+                        reels[i].element.classList.add('winner');
+                    }
+                }
+
+                // Show payout
+                const payoutEl = document.getElementById('payout');
+                for (let i = 0; i < robotsCreated; i++) {
+                    const item = document.createElement('span');
+                    item.className = 'payout-item';
+                    item.textContent = '🤖';
+                    item.style.animationDelay = (i * 0.1) + 's';
+                    payoutEl.appendChild(item);
+                }
+                for (let i = 0; i < treasuresCreated; i++) {
+                    const item = document.createElement('span');
+                    item.className = 'payout-item';
+                    item.textContent = '💎';
+                    item.style.animationDelay = ((robotsCreated + i) * 0.1) + 's';
+                    payoutEl.appendChild(item);
+                }
+
+                // Life gain floating
+                if (lifeGained > 0) {
+                    const floater = document.createElement('div');
+                    floater.className = 'lifegain-float';
+                    floater.textContent = '+' + lifeGained + '❤️';
+                    floater.style.left = '50%';
+                    floater.style.top = '50%';
+                    payoutEl.appendChild(floater);
+                    setTimeout(function() { floater.remove(); }, 1500);
+                }
+
+                updateUI();
+                isSpinning = false;
+                document.getElementById('spin-btn').disabled = false;
+            }
+
+            function createParticles() {
+                const container = document.getElementById('particles');
+                const centerX = window.innerWidth / 2;
+                const centerY = window.innerHeight / 2;
+
+                for (let i = 0; i < 30; i++) {
+                    const particle = document.createElement('div');
+                    particle.className = 'particle';
+                    particle.textContent = TERRY_EMOJIS[Math.floor(Math.random() * TERRY_EMOJIS.length)];
+                    particle.style.left = centerX + 'px';
+                    particle.style.top = centerY + 'px';
+
+                    const angle = (Math.PI * 2 * i) / 30;
+                    const distance = 100 + Math.random() * 200;
+                    const tx = Math.cos(angle) * distance;
+                    const ty = Math.sin(angle) * distance;
+
+                    particle.style.setProperty('--tx', tx + 'px');
+                    particle.style.setProperty('--ty', ty + 'px');
+
+                    container.appendChild(particle);
+                    setTimeout(function() { particle.remove(); }, 1000);
+                }
+            }
+
+            function toggleBarbarian() {
+                playSound('NEXT');
+                state.barbarian_class_active = !state.barbarian_class_active;
+                updateUI();
+            }
+
+            function undo() {
+                playSound('NEXT');
+                if (!state.event_log || !state.event_log.length) {
+                    alert('Nothing to undo!');
+                    return;
+                }
+
+                const lastEvent = state.event_log.pop();
+                state.robots -= lastEvent.robots_created;
+                state.treasures -= lastEvent.treasures_created;
+                state.treasures += lastEvent.treasures_spent;
+                state.life -= lastEvent.life_gained;
+                state.jackpot_count -= lastEvent.jackpot_count;
+
+                updateUI();
+                document.getElementById('reels').innerHTML = '';
+                document.getElementById('result').textContent = '';
+                document.getElementById('payout').innerHTML = '';
+            }
+
+            function save() {
+                playSound('NEXT');
+                try {
+                    localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+                    alert('💾 Game saved!');
+                } catch (e) {
+                    alert('Failed to save: ' + e.message);
+                }
+            }
+
+            function load() {
+                playSound('NEXT');
+                try {
+                    const saved = localStorage.getItem(STORAGE_KEY);
+                    if (!saved) {
+                        alert('No save found!');
+                        return;
+                    }
+                    state = JSON.parse(saved);
+                    updateUI();
+                    alert('📂 Game loaded!');
+                } catch (e) {
+                    alert('Failed to load: ' + e.message);
+                }
+            }
+
+            function reset() {
+                if (confirm('🔄 Reset all state?')) {
+                    playSound('NEXT');
+                    state = JSON.parse(JSON.stringify(defaultState));
+                    updateUI();
+                    document.getElementById('reels').innerHTML = '';
+                    document.getElementById('result').textContent = '';
+                    document.getElementById('payout').innerHTML = '';
+                }
+            }
+
+            function toggleFullscreen() {
+                if (!document.fullscreenElement) {
+                    document.documentElement.requestFullscreen();
+                } else {
+                    document.exitFullscreen();
+                }
+            }
+
+            // Hold-to-increment
+            let holdTimeout = null;
+            let holdInterval = null;
+            let holdSpeed = 200;
+            let holdStep = 1;
+
+            function applyDelta(field, delta) {
+                playSound('NEXT');
+                if (!state) return;
+
+                let value = state[field] + delta;
+                const minimums = {
+                    life: 0, robots: 0, treasures: 0,
+                    token_multiplier: 0, lifegain_multiplier: 0, etb_lifegain_sources: 0
+                };
+                value = Math.max(minimums[field], value);
+                state[field] = value;
+                updateUI();
+            }
+
+            function startHold(field, delta) {
+                holdSpeed = 200;
+                holdStep = 1;
+                applyDelta(field, delta);
+
+                holdTimeout = setTimeout(function() {
+                    holdInterval = setInterval(function() {
+                        applyDelta(field, delta * holdStep);
+                        holdSpeed = Math.max(holdSpeed * 0.8, 40);
+                        if (holdSpeed < 120) holdStep = 5;
+                        if (holdSpeed < 70) holdStep = 10;
+                        clearInterval(holdInterval);
+                        holdInterval = setInterval(function() {
+                            applyDelta(field, delta * holdStep);
+                        }, holdSpeed);
+                    }, holdSpeed);
+                }, 250);
+            }
+
+            function stopHold() {
+                clearTimeout(holdTimeout);
+                clearInterval(holdInterval);
+            }
+
+            function updateLog() {
+                const log = document.getElementById('log');
+                log.innerHTML = '';
+
+                if (!state.event_log) return;
+
+                const reversed = state.event_log.slice().reverse();
+                const items = reversed.slice(0, 15);
+
+                items.forEach(function(event) {
+                    const entry = document.createElement('div');
+                    entry.className = 'log-entry ' + event.outcome;
+
+                    let outcomeDetail = event.outcome;
+                    if (event.jackpot_count > 0) outcomeDetail += ' x' + event.jackpot_count + '⚅';
+                    if (event.hit_count > 0) outcomeDetail += ' x' + event.hit_count + '🎯';
+
+                    entry.innerHTML = '<strong>' + outcomeDetail + '</strong> | ' +
+                        '💎-' + event.treasures_spent + ' | ' +
+                        '[' + event.dice_rolls.map(getDieEmoji).join('') + '] | ' +
+                        '+' + event.robots_created + '🤖 +' + event.treasures_created + '💎 +' + event.life_gained + '❤️';
+                    log.appendChild(entry);
+                });
+            }
+
+            function sleep(ms) {
+                return new Promise(function(resolve) { setTimeout(resolve, ms); });
+            }
+
+            function init() {
+                document.getElementById('spin-btn').addEventListener('click', spin);
+                document.getElementById('undo-btn').addEventListener('click', undo);
+                document.getElementById('save-btn').addEventListener('click', save);
+                document.getElementById('load-btn').addEventListener('click', load);
+                document.getElementById('reset-btn').addEventListener('click', reset);
+                document.getElementById('barbarian-toggle').addEventListener('click', toggleBarbarian);
+                document.getElementById('fullscreen-btn').addEventListener('click', toggleFullscreen);
+
+                const buttons = document.querySelectorAll('.counter-btn');
+                buttons.forEach(function(btn) {
+                    const field = btn.getAttribute('data-field');
+                    const delta = parseInt(btn.getAttribute('data-delta'), 10);
+
+                    btn.addEventListener('mousedown', function() { startHold(field, delta); });
+                    btn.addEventListener('mouseup', stopHold);
+                    btn.addEventListener('mouseleave', stopHold);
+                    btn.addEventListener('touchstart', function(e) {
+                        e.preventDefault();
+                        startHold(field, delta);
+                    });
+                    btn.addEventListener('touchend', stopHold);
+                });
+
+                updateUI();
+            }
+
+            if (document.readyState === 'loading') {
+                document.addEventListener('DOMContentLoaded', init);
+            } else {
+                init();
+            }
+        })();
+    </script>
+</body>
+</html>
